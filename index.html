@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Página Oficial Dylan</title>
+<style>
+    /* =================== Estilos Generales =================== */
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #000;
+        font-family: Arial, sans-serif;
+        color: #fff;
+        overflow: hidden;
+    }
+
+    /* =================== Contenedor Principal =================== */
+    .container {
+        position: relative;
+        display: inline-block;
+        z-index: 1;
+    }
+
+    .container img {
+        max-width: 90%;
+        max-height: 90%;
+        border-radius: 10px;
+        box-shadow: 0 0 40px rgba(255, 255, 255, 0.7);
+        display: block;
+        z-index: 1;
+    }
+
+    /* =================== Redes Sociales y Frase =================== */
+    .socials {
+        position: absolute;
+        top: 50%;
+        left: 20px;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        text-align: left;
+        z-index: 2;
+        background-color: rgba(0,0,0,0.4);
+        padding: 20px;
+        border-radius: 15px;
+        max-width: 50%;
+    }
+
+    .social-link, .discord-copy {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background-color: rgba(0,0,0,0.7);
+        padding: 8px 12px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: #fff;
+        font-weight: bold;
+        transition: background 0.2s, transform 0.2s;
+        font-size: 16px;
+    }
+
+    .social-link:hover, .discord-copy:hover {
+        background-color: rgba(255,255,255,0.2);
+        transform: scale(1.05);
+    }
+
+    .social-link img, .discord-copy img {
+        width: 24px;
+        height: 24px;
+    }
+
+    .copy-btn {
+        background-color: #fff;
+        color: #000;
+        border: none;
+        border-radius: 3px;
+        padding: 2px 6px;
+        cursor: pointer;
+        font-size: 13px;
+        margin-left: 5px;
+    }
+
+    /* =================== Frase Filosófica =================== */
+    .philosophy {
+        margin-top: 12px;
+        font-size: 20px;
+        font-weight: bold;
+        animation: parpadeo 1s infinite alternate;
+    }
+
+    @keyframes parpadeo {
+        0% { color: #fff; }
+        50% { color: red; }
+        100% { color: #fff; }
+    }
+
+    /* =================== Burbujas =================== */
+    .bubble {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: auto;
+        z-index: 0;
+        animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+        from { transform: translateY(100vh); }
+        to { transform: translateY(-50px); }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Imagen principal -->
+    <img src="clown.jpeg" alt="Imagen Clown">
+
+    <!-- Redes y frase dentro del marco de la imagen -->
+    <div class="socials">
+        <a class="social-link" href="https://www.instagram.com/dylan._deleonn/" target="_blank">
+            <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram">
+            dylan._deleonn
+        </a>
+        <a class="social-link" href="https://www.tiktok.com/@dylan_.deleon" target="_blank">
+            <img src="https://cdn-icons-png.flaticon.com/512/3046/3046123.png" alt="TikTok">
+            dylan_.deleon
+        </a>
+        <div class="discord-copy" onclick="copyDiscord()">
+            <img src="https://cdn-icons-png.flaticon.com/512/2111/2111370.png" alt="Discord">
+            dylan._Deleon
+            <button class="copy-btn">Copiar</button>
+        </div>
+
+        <!-- Frase animada -->
+        <div class="philosophy">Muriendo por Vivir, Viviendo para Morir</div>
+    </div>
+</div>
+
+<script>
+// =================== Copiar Discord ===================
+function copyDiscord() {
+    const discordUser = 'dylan._Deleon';
+    navigator.clipboard.writeText(discordUser).then(() => {
+        alert('Usuario de Discord copiado: ' + discordUser);
+    });
+}
+
+// =================== Burbujas masivas con colores aleatorios ===================
+function crearBurbuja() {
+    const bubble = document.createElement('div');
+    bubble.classList.add('bubble');
+
+    // Tamaño aleatorio
+    const size = Math.random() * 15 + 10;
+    bubble.style.width = size + 'px';
+    bubble.style.height = size + 'px';
+
+    // Posición horizontal aleatoria
+    bubble.style.left = Math.random() * window.innerWidth + 'px';
+
+    // Color aleatorio: blanco o rojo claro/oscuro
+    const colores = [
+        'rgba(255,255,255,0.6)',
+        'rgba(255,150,150,0.5)',
+        'rgba(200,0,0,0.5)',
+        'rgba(255,80,80,0.6)'
+    ];
+    bubble.style.backgroundColor = colores[Math.floor(Math.random() * colores.length)];
+
+    // Duración de animación aleatoria
+    bubble.style.animationDuration = (Math.random() * 5 + 5) + 's';
+
+    document.body.appendChild(bubble);
+
+    // Desaparece al pasar el mouse
+    bubble.addEventListener('mouseenter', () => bubble.remove());
+
+    // Eliminación automática después de la animación
+    setTimeout(() => bubble.remove(), parseFloat(bubble.style.animationDuration) * 1000);
+}
+
+// Generar muchas burbujas muy rápido
+setInterval(() => {
+    for (let i = 0; i < 5; i++) { // 5 burbujas cada 50ms
+        crearBurbuja();
+    }
+}, 100); // Cada 0.1 segundos
+</script>
+</body>
+</html>
